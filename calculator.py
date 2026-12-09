@@ -13,8 +13,11 @@ def calculate(a: float, b: float, operator: str) -> float:
         raise ValueError(f"Unsupported operator: '{operator}'")
 
 
+MEMORY = 0.0
+
 def main() -> None:
     print("Simple Calculator (+, -, *, /) — type 'q' to quit")
+    print("Commands: 'm' to save result, 'mr' to recall memory")
 
     while True:
         first_input = input("\nEnter first number: ").strip()
@@ -22,6 +25,18 @@ def main() -> None:
             break
 
         operator = input("Enter operator (+, -, *, /): ").strip()
+        if operator.lower() == "m":
+            if MEMORY is not None:
+                print(f"Memory saved: {MEMORY}")
+            else:
+                print("No memory value to save")
+            continue
+        if operator.lower() == "mr":
+            if MEMORY is not None:
+                print(f"Recalled from memory: {MEMORY}")
+            else:
+                print("Memory is empty")
+            continue
         if operator.lower() == "q":
             break
 
